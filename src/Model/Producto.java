@@ -5,7 +5,7 @@ import Estrategias.SinDescuento;
 
 // Clase Producto que utiliza la estrategia de descuento
 public class Producto {
-    private String nombre;
+    private String nombre, producto;
     private double precioBase;
     private DescuentoStrategy estrategiaDescuento;
 

@@ -2,50 +2,45 @@ package Controller;
 
 import Model.Producto;
 import Estrategias.*;
+import View.VistaProducto;
 
 // Controlador que maneja la lógica de negocio para productos
 public class ProductoController {
-    private Producto producto;
+    private Producto modelo;
+    private VistaProducto vista;
 
     // Constructor que recibe un producto para gestionar
-    public ProductoController(Producto producto) {
-        this.producto = producto;
+    public ProductoController(Producto modelo, VistaProducto vista) {
+        this.modelo = modelo;
+        this.vista = vista;
     }
 
-    // Método para aplicar descuento por porcentaje
-    public double aplicarDescuentoPorcentaje(double porcentaje) {
-        producto.setEstrategiaDescuento(new DescuentoPorcentaje(porcentaje));
-        return producto.calcularPrecioFinal();
+    // Metodo para mostrar la informacion del producto
+    public void mostrarDetalles() {
+        vista.mostrarDetallesProducto(modelo.getNombre(), modelo.getPrecioBase());
     }
 
-    // Método para aplicar descuento fijo
-    public double aplicarDescuentoFijo(double monto) {
-        producto.setEstrategiaDescuento(new DescuentoFijo(monto));
-        return producto.calcularPrecioFinal();
+    // Metodo para aplicar un descuento porcenual al producto y mostrar el resultado
+    public void aplicarDesucentoPorcentaje(double porcentaje) {
+        modelo.setEstrategiaDescuento((new DescuentoPorcentaje(porcentaje)));
+        vista.mostrarResultado("Con descuento del " + porcentaje + "%", modelo.calcularPrecioFinal());
     }
 
-    // Método para aplicar descuento por temporada
-    public double aplicarDescuentoTemporada() {
-        producto.setEstrategiaDescuento(new DescuentoTemporada());
-        return producto.calcularPrecioFinal();
+    // Metodo para aplicar un descuento fijo al prodcuto y mostrar el resultado
+    public void aplicarDescuentoFijo(double monto) {
+        modelo.setEstrategiaDescuento(new DescuentoFijo(monto));
+        vista.mostrarResultado("Con descuento fijo de $" + monto, modelo.calcularPrecioFinal());
     }
 
-    // Método para obtener el precio sin descuento
-    public double obtenerPrecioSinDescuento() {
-        producto.setEstrategiaDescuento(new SinDescuento());
-        return producto.calcularPrecioFinal();
+    // Metodo para no aplicar ningun descuento al producto y mostrar el resultado
+    public void aplicarSinDescuento() {
+        modelo.setEstrategiaDescuento(new SinDescuento());
+        vista.mostrarResultado("Sin descuento", modelo.calcularPrecioFinal());
     }
 
-    // Getters
-    public String getNombreProducto() {
-        return producto.getNombre();
-    }
-
-    public double getPrecioBase() {
-        return producto.getPrecioBase();
-    }
-
-    public Producto getProducto() {
-        return producto;
+    // Meotodo para aplicar un descuento de temporada al producto y mostrarlo
+    public void aplicarDescuentoTemporada() {
+        modelo.setEstrategiaDescuento(new DescuentoTemporada());
+        vista.mostrarResultado("Con descuento de temporada", modelo.calcularPrecioFinal());
     }
 }
